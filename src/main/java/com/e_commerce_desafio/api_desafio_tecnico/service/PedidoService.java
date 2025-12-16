@@ -37,10 +37,11 @@ public class PedidoService {
       if (valorTotal > 200) {
         valorComDesconto = valorTotal - (valorTotal * 0.10);
         pedido.setValorTotal(valorComDesconto);
+
+        return repository.save(pedido);
       }
     }
     pedido.setValorTotal(valorTotal);
-
     return repository.save(pedido);
   }
 }
